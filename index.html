@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 10mm 9mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.3px; line-height: 1.28; color: #111; margin: 0;
+  }
+  h1 { font-size: 14px; text-align: center; margin: 0 0 2px; }
+  .sub { text-align:center; font-size:8px; color:#555; margin:0 0 6px; }
+  .cols { column-count: 2; column-gap: 9px; }
+  .box { break-inside: avoid; border: 0.6px solid #999; border-radius: 4px;
+         padding: 4px 6px; margin-bottom: 5px; }
+  h2 { font-size: 9px; margin: 0 0 3px; padding-bottom: 2px;
+       border-bottom: 1.2px solid #333; text-transform: uppercase; letter-spacing:.3px; }
+  ul { margin: 2px 0 0; padding-left: 13px; }
+  li { margin-bottom: 1.5px; }
+  b { color: #000; }
+  .f { background:#f2f2f2; border-radius:3px; padding:1px 3px; font-family:"SF Mono",Consolas,monospace; font-size:8px; }
+  .key { color:#b00; font-weight:bold; }
+  code { font-family:"SF Mono",Consolas,monospace; font-size:7.6px; }
+</style>
+</head>
+<body>
+<h1>BIL444 SAYISAL SES — FINAL KOPYA KAĞIDI</h1>
+<p class="sub">Açık kaynak sınav — formüller + kritik tanımlar</p>
+
+<div class="cols">
+
+  <div class="box">
+    <h2>★ Formüller (ezbere yaz)</h2>
+    <ul>
+      <li><b>Nyquist (örnekleme):</b> <span class="f">f<sub>s</sub> ≥ 2·f<sub>max</sub></span>. CD = 44.1 kHz. Sağlanmazsa <span class="key">aliasing</span> (katlanma). Önlem: örneklemeden ÖNCE anti-aliasing LPF.</li>
+      <li><b>Nyquist bit hızı (gürültüsüz kanal):</b> <span class="f">C = 2B·log₂(L)</span>; sembol hızı = 2B → <span class="f">BW = R/2</span>.</li>
+      <li><b>Shannon kapasitesi (gürültülü):</b> <span class="f">C = B·log₂(1+SNR)</span> bps.</li>
+      <li><b>Bit derinliği:</b> N-bit → <span class="f">2<sup>N</sup></span> seviye. 8→256, 16→65.536, 24→16.777.216.</li>
+      <li><b>Dinamik aralık:</b> <span class="f">≈ 6.02·N dB</span> (≈ 6×bit). 8b≈48, <b>16b≈96 (CD)</b>, 24b≈144 dB.</li>
+      <li><b>Kuantizasyon SNR:</b> <span class="f">SNR = 6.02·N + 1.76 dB</span>.</li>
+      <li><b>dB SPL:</b> <span class="f">20·log₁₀(p/p₀)</span>, p₀=20µPa. Mesafe 2× → basınç ½ → <b>−6.02 dB</b>.</li>
+      <li><b>Karplus–Strong:</b> <span class="f">y[n]=0.5·(y[n−N]+y[n−N−1])</span></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Sayılar / Eşikler</h2>
+    <ul>
+      <li>Duyulabilir frekans: <b>20 Hz – 20 kHz</b>.</li>
+      <li>İşitme eşiği: <b>2×10⁻⁵ Pa = 20 µPa</b>. Ağrı eşiği: <b>200 Pa</b>. Atmosfer: 101.325 Pa.</li>
+      <li>Ses basıncı birimi: <b>Pascal</b> (1 Pa = 1 N/m²); lineer nicelik.</li>
+      <li>Telefon bandı: <b>300–3400 Hz</b>. Müzik ≈ 20 kHz BW.</li>
+      <li>Pro line: <b>+4 dBu</b> / Consumer line: <b>−10 dBV</b>. 0 dBFS = dijital tavan (clipping).</li>
+      <li>Tarih: CD <b>1982</b>, MIDI & Yamaha DX7 <b>1983</b>, ilk şarkı söyleyen bilgisayar IBM7094 "Daisy Bell" 1961.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Sound vs Audio</h2>
+    <ul>
+      <li><b>Sound (ses):</b> mekanik dalga enerjisi, boyuna (longitudinal) basınç dalgaları, ortam gerektirir.</li>
+      <li><b>Audio (odyo):</b> sesi temsil eden elektrik enerjisi (analog/dijital).</li>
+      <li>Analog sinyalin temeli: <b>1-1 karşılık</b> (biri artarsa diğeri artar).</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Ölçülebilir Nitelikler</h2>
+    <ul>
+      <li><b>Sound ölçümleri:</b> Timbre (tını), Loudness (algılanan yükseklik, phon), Field (free/diffuse), Directionality, Pitch (perde/frekans), Duration.</li>
+      <li><b>Audio ölçümleri:</b> Distortion, SNR, Signal impedance, Sample rate, Bit depth, Balanced/unbalanced.</li>
+      <li><b>Timbre:</b> aynı perde+yükseklikteki sesleri ayıran özellik = harmonik içerik + dinamik (vibrato, ADSR).</li>
+      <li><b>Field:</b> Free=yalnız kaynaktan gelen ses; Diffuse=yalnız yansıyan ses.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>ADSR Zarfı (Envelope)</h2>
+    <ul>
+      <li><b>A</b>ttack: max seviyeye çıkış süresi.</li>
+      <li><b>D</b>ecay: zirveden düşüş.</li>
+      <li><b>S</b>ustain: tuş basılıyken sabit seviye.</li>
+      <li><b>R</b>elease: tuş bırakılınca sönme.</li>
+      <li>Hızlı A+D: el çırpma, kapı; yavaş: jet motoru.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>PCM &amp; Modülasyon</h2>
+    <ul>
+      <li><b>PCM</b> = Örnekleme (Sampling) + Nicemleme (Quantization) + Kodlama (Encoding).</li>
+      <li><b>Delta Modülasyonu:</b> ardışık örnek farkını <b>1 bit</b> ile temsil; basit, az BW, düşük kalite. PCM değerleri doğrudan kodlar.</li>
+      <li><b>Dither:</b> bit derinliği düşürülürken (24→16) eklenen düşük seviyeli rastgele gürültü → kuantizasyon hatasını maskeler, düşük seslerde bozulmayı gizler.</li>
+      <li>Darbe türleri: PAM, PWM, PPM, PCM.</li>
+      <li>Çoğullama: <b>TDM, FDM, WDM, CDM</b>.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Gelişmiş Kodlama / Sıkıştırma</h2>
+    <ul>
+      <li><b>Differential:</b> DPCM, ADPCM.</li>
+      <li><b>Predictive:</b> LPC — önceki örneklerden sonrakini tahmin; konuşma sentezi/sıkıştırma.</li>
+      <li><b>Transform:</b> Fourier/DCT tabanlı; <b>MP3, AAC</b> = psychoacoustic (işitsel maskeleme) modeli.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>★ Sentez Yöntemleri (1: Soyut)</h2>
+    <ul>
+      <li><b>Additive:</b> basit sinüslerin toplamı (Fourier). + tam kontrol; − çok osilatör/parametre, pahalı.</li>
+      <li><b>Subtractive:</b> zengin dalga (testere/kare) + <b>filtre</b> + zarf. Sıcak/dolgun sesler; rüzgar = beyaz gürültü filtreleme. Formül: <span class="f">Zengin kaynak + Filtre + Zarf</span>.</li>
+      <li><b>FM:</b> Taşıyıcı (carrier) bir Modülatör ile titreştirilir → harmonik yapı değişir, metalik/çan/piyano sesi. <b>Yamaha DX7</b>. İşlemci dostu.</li>
+      <li><b>Wavetable:</b> kısa gerçek örnek hafızada, döngüye sokulup pitch-shift edilir. Gerçekçi; RAM gerektirir.</li>
+      <li><b>Granular:</b> 50–100 ms grain'ler rastgele yeniden zamanlanıp üst üste bindirilir; doğa sesleri (yağmur, rüzgar).</li>
+      <li>Diğer: AM, Waveshaping, Sign-bit extraction (→ kare dalga).</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>★ Sentez (2: Fiziksel Modelleme)</h2>
+    <ul>
+      <li><b>Felsefe:</b> sesi taklit etmez, sesi üreten <b>fiziksel olayı/yapıyı</b> simüle eder; her seferinde benzersiz cevap.</li>
+      <li><b>Lumped Mass-Spring</b> (kütle-yay ağları), <b>Modal sentez</b>, <b>Digital Waveguide</b>, hibrit, doğrudan numerik çözüm.</li>
+      <li><b>Digital Waveguide:</b> J.O. Smith (Stanford, 1990'lar). Hareket eden dalgaların gecikme hatları (delay line, dairesel buffer) ile modeli. Denklem gerektirmez, gerçek zamanlı. Telli/üflemeli.</li>
+      <li><b>Karplus–Strong:</b> plucked/vurmalı tel. Buffer'a beyaz gürültü, filtrelenmiş gecikme hattından geçir. Comb filter + en basit waveguide. Strong icat, Karplus analiz → "Digitar".</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Sentezleyici Bileşenleri</h2>
+    <ul>
+      <li><b>Oscillator</b> (VCO/DCO): sine, kare, üçgen, testere. Dijitalde <b>NCO/DDS</b> = phase accumulator + phase-to-amplitude.</li>
+      <li><b>Amplifier:</b> genlik (zarf ile).</li>
+      <li><b>Envelope (ADSR)</b>, <b>Filter (VCF</b>, low-pass yaygın + rezonans), <b>LFO</b> (vibrato/tremolo), <b>Mixer</b>, <b>Effects</b> (reverb/delay/chorus), <b>MIDI</b> kontrol arabirimi.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Diğer Kavramlar</h2>
+    <ul>
+      <li><b>Vocoder:</b> VOice enCODER; Modülatör (insan sesi) + Taşıyıcı → robotik ses. Bell Labs 1930'lar.</li>
+      <li><b>Sonification:</b> veriyi işitsel sinyale çevirme = görselleştirmenin sesli karşılığı.</li>
+      <li><b>Reverb:</b> yüzeylerden yansıyan yankıların birleşimi (mekan hissi).</li>
+      <li><b>Ses kartı:</b> ADC (analog→dijital) + DAC (dijital→analog); ses giriş/çıkış.</li>
+      <li><b>MIDI</b> (1983): cihazlar arası protokol; nota, velocity, kontrol mesajları taşır.</li>
+      <li><b>Concatenative/LPC TTS:</b> fonem & difon temelli konuşma sentezi.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>AI ile Ses Sentezi</h2>
+    <ul>
+      <li>Modeller: <b>WaveNet</b>, Tacotron, FastSpeech, VITS, Diffusion, AudioLM/MusicLM, Bark.</li>
+      <li>Özellikler: spectrogram, <b>mel-spectrogram, MFCC, LPC</b>, pitch/F0, formant.</li>
+      <li>Metrikler: <b>MOS</b>, PESQ, STOI, RTF (real-time factor).</li>
+      <li>Etik: deepfake, rıza (consent), taklit, telif, dataset bias, dolandırıcılık.</li>
+      <li>Evrimsel sentez: GA/GP ile parametre optimizasyonu (timbre matching).</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Muhtemel Sınav Soruları (hoca verdi)</h2>
+    <ul>
+      <li>Dijital temsil neden örnekleme + nicemlemeye dayanır? → Nyquist + sonlu seviye/SNR.</li>
+      <li>Additive sentez avantaj/sınırları? → tam kontrol vs çok parametre.</li>
+      <li>Karplus–Strong hangi sesler? → plucked tel/gitar, vurmalı.</li>
+      <li>Fiziksel modellemenin felsefesi? → fiziği simüle et, sesi değil.</li>
+      <li>Granüler nasıl çalışır? → grain'lere böl + yeniden diz.</li>
+      <li>Wavetable nedir? → örnek kaydı pitch-shift ile tekrar çal.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
